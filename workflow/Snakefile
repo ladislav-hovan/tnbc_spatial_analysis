@@ -42,9 +42,12 @@ PAIRED_COMBINATIONS = [
 
 TARGET_LIMMA_RESULTS = expand(
         join('<results>', 'limma', 'min_{min_counts}_counts',
+            'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
             'ratio_threshold_{ratio_threshold}', '{combination}',
             '{modality}', 'results.tsv'),
         min_counts=config['min_counts_per_spot'],
+        min_spots=config['min_spots_per_region'],
+        prob_threshold=config['assignment_prob_threshold'],
         ratio_threshold=config['filter_ratio_threshold'],
         combination=PAIRED_COMBINATIONS,
         modality=config['modalities'],
@@ -52,9 +55,12 @@ TARGET_LIMMA_RESULTS = expand(
 
 TARGET_LIMMA_VOLCANO_PLOTS = expand(
     join('<results>', 'limma', 'min_{min_counts}_counts',
+        'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
         'ratio_threshold_{ratio_threshold}', '{combination}', '{modality}',
         'volcano', '0.05', 'volcano_plot.png'),
     min_counts=config['min_counts_per_spot'],
+    min_spots=config['min_spots_per_region'],
+    prob_threshold=config['assignment_prob_threshold'],
     ratio_threshold=config['filter_ratio_threshold'],
     combination=PAIRED_COMBINATIONS,
     modality=config['modalities'],
@@ -62,9 +68,12 @@ TARGET_LIMMA_VOLCANO_PLOTS = expand(
 
 TARGET_LIMMA_GSEA_RESULTS = expand(
         join('<results>', 'limma', 'min_{min_counts}_counts',
+            'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
             'ratio_threshold_{ratio_threshold}', '{combination}',
             '{modality}', 'gsea', '{geneset_name}', 'dotplot.png'),
         min_counts=config['min_counts_per_spot'],
+        min_spots=config['min_spots_per_region'],
+        prob_threshold=config['assignment_prob_threshold'],
         ratio_threshold=config['filter_ratio_threshold'],
         combination=PAIRED_COMBINATIONS,
         modality=config['gsea_modalities'],
@@ -141,6 +150,8 @@ TARGET_VOLCANO_PLOTS = expand(
 TARGET_SURVIVAL_RESULTS = expand(
     SURVIVAL_RESULTS,
     min_counts=config['min_counts_per_spot'],
+    min_spots=config['min_spots_per_region'],
+    prob_threshold=config['assignment_prob_threshold'],
     ratio_threshold=config['filter_ratio_threshold'],
     modality=config['modalities'],
     classification=['Tumor', 'Stroma', 'Lymphocyte'],
@@ -149,6 +160,8 @@ TARGET_SURVIVAL_RESULTS = expand(
 TARGET_SURVIVAL_GSEA_RESULTS = expand(
     SURVIVAL_GSEA_RESULTS,
     min_counts=config['min_counts_per_spot'],
+    min_spots=config['min_spots_per_region'],
+    prob_threshold=config['assignment_prob_threshold'],
     ratio_threshold=config['filter_ratio_threshold'],
     modality=config['gsea_modalities'],
     classification=['Tumor', 'Stroma', 'Lymphocyte'],

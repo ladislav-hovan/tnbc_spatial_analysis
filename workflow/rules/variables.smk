@@ -15,14 +15,11 @@ QC_DATA = join('<results>', 'qc', '{patient_id}', '{slide}', 'data.tsv')
 COLLATED_QC_DATA = join('<results>', 'qc', 'collated_data.tsv')
 BEST_SLIDES = join('<results>', 'qc', 'best_slides.tsv')
 # Expression clustering
-# TODO: Adjust these paths to include new variables
 CLUSTERED_DIR =  join('<results>', 'agg_expression', 'clustered',
-    'min_{min_counts}_counts', 'resolution_{resolution}')
+    'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'resolution_{resolution}')
 CLUSTERED_AGG_EXPRESSION = join(CLUSTERED_DIR, '{patient_id}', '{slide}',
     'agg_expression.feather')
-CLUSTERED_AGG_EXPRESSION_ALT = join('<results>', 'agg_expression', 'clustered',
-    'min_{{min_counts}}_counts', 'resolution_{{resolution}}', '{patient_id}',
-    '{slide}', 'agg_expression.feather')
 CLUSTERED_CLASSIFICATION = join(CLUSTERED_DIR, '{patient_id}', '{slide}',
     'classification.feather')
 COLLATED_CLUSTERED_AGG_EXPRESSION = join(CLUSTERED_DIR,
@@ -37,10 +34,6 @@ ANNOTATED_DIR = join('<results>', 'agg_expression', 'annotated',
     'min_{min_counts}_counts', 'min_{min_spots}_spots',
     'prob_threshold_{prob_threshold}')
 ANNOTATED_AGG_EXPRESSION = join(ANNOTATED_DIR, '{patient_id}', '{slide}',
-    'agg_expression.feather')
-ANNOTATED_AGG_EXPRESSION_ALT = join('<results>', 'agg_expression', 'annotated',
-    'min_{{min_counts}}_counts', 'min_{{min_spots}}_spots',
-    'prob_threshold_{{prob_threshold}}', '{patient_id}', '{slide}',
     'agg_expression.feather')
 COLLATED_ANNOTATED_AGG_EXPRESSION = join(ANNOTATED_DIR,
     'collated_agg_expression.feather')
@@ -161,13 +154,16 @@ PAIRED_GSEA_DOTPLOT = join(PAIRED_GSEA_DIR, 'dotplot.png')
 METADATA_FILE = join(ANNOTATED_DIR, 'ratio_threshold_{ratio_threshold}',
     'fn_collated_metadata.tsv')
 TARGETS_FILE = join('<results>', 'limma', 'min_{min_counts}_counts',
+    'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
     'ratio_threshold_{ratio_threshold}', '{pairing}', '{column}',
     'targets.tsv')
 RESTRICTED_TARGETS_FILE = join('<results>', 'limma', 'min_{min_counts}_counts',
+    'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
     'ratio_threshold_{ratio_threshold}', '{pairing}',
     '{select_column}={select_value}__{column}', 'targets.tsv')
 LIONESS_OUTPUT = join(ANNOTATED_REGION_DIR, '{modality}.feather')
 LIMMA_DIR = join('<results>', 'limma', 'min_{min_counts}_counts',
+    'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
     'ratio_threshold_{ratio_threshold}', '{pairing}', '{column}',
     '{groupA}_{groupB}')
 LIMMA_RESULTS = join(LIMMA_DIR, '{modality}', 'results.tsv')
@@ -197,6 +193,7 @@ LIMMA_GSEA_DOTPLOT = join(LIMMA_GSEA_DIR, 'dotplot.png')
 ### Survival analysis ###
 CLINICAL_DATA = join('<resources>', 'clinical.feather')
 SURVIVAL_DIR = join('<results>', 'survival', 'min_{min_counts}_counts',
+    'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
     'ratio_threshold_{ratio_threshold}', '{modality}', '{classification}')
 SURVIVAL_RESULTS = join(SURVIVAL_DIR, 'survival_results.tsv')
 

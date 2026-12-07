@@ -73,9 +73,12 @@ TARGET_LIMMA_GSEA_RESULTS = expand(
 
 TARGET_PAIRED_RESULTS = expand(
         join('<results>', 'paired_comparisons', 'min_{min_counts}_counts',
+            'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
             'ratio_threshold_{ratio_threshold}', '{combination}',
             '{modality}', '{test}', 'comparison.txt'),
         min_counts=config['min_counts_per_spot'],
+        min_spots=config['min_spots_per_region'],
+        prob_threshold=config['assignment_prob_threshold'],
         ratio_threshold=config['filter_ratio_threshold'],
         combination=PAIRED_COMBINATIONS,
         modality=config['modalities'],
@@ -84,10 +87,13 @@ TARGET_PAIRED_RESULTS = expand(
 
 TARGET_PAIRED_VOLCANO_PLOTS = expand(
         join('<results>', 'paired_comparisons', 'min_{min_counts}_counts',
+            'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
             'ratio_threshold_{ratio_threshold}', '{combination}',
             '{modality}', '{test}', 'volcano', '0.05',
             'volcano_plot.png'),
         min_counts=config['min_counts_per_spot'],
+        min_spots=config['min_spots_per_region'],
+        prob_threshold=config['assignment_prob_threshold'],
         ratio_threshold=config['filter_ratio_threshold'],
         combination=PAIRED_COMBINATIONS,
         modality=config['modalities'],
@@ -96,10 +102,13 @@ TARGET_PAIRED_VOLCANO_PLOTS = expand(
 
 TARGET_PAIRED_GSEA_RESULTS = expand(
         join('<results>', 'paired_comparisons', 'min_{min_counts}_counts',
+            'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
             'ratio_threshold_{ratio_threshold}', '{combination}',
             '{modality}', '{test}', 'gsea', '{geneset_name}',
             'dotplot.png'),
         min_counts=config['min_counts_per_spot'],
+        min_spots=config['min_spots_per_region'],
+        prob_threshold=config['assignment_prob_threshold'],
         ratio_threshold=config['filter_ratio_threshold'],
         combination=PAIRED_COMBINATIONS,
         modality=config['gsea_modalities'],
@@ -116,9 +125,12 @@ UNPAIRED_COMBINATIONS = [
 
 TARGET_VOLCANO_PLOTS = expand(
     join('<results>', 'comparisons', 'min_{min_counts}_counts',
+        'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
         'ratio_threshold_{ratio_threshold}', '{combination}', '{modality}',
         '{test}', '{metric}', 'volcano', '0.05', 'volcano_plot.png'),
     min_counts=config['min_counts_per_spot'],
+    min_spots=config['min_spots_per_region'],
+    prob_threshold=config['assignment_prob_threshold'],
     ratio_threshold=config['filter_ratio_threshold'],
     combination=UNPAIRED_COMBINATIONS,
     modality=config['modalities'],
@@ -159,15 +171,15 @@ def get_target_spot_level_degrees(wc):
 ### Rules ###
 rule all:
     input:
-        TARGET_LIMMA_RESULTS,
-        TARGET_LIMMA_VOLCANO_PLOTS,
-        TARGET_LIMMA_GSEA_RESULTS,
+        # TARGET_LIMMA_RESULTS,
+        # TARGET_LIMMA_VOLCANO_PLOTS,
+        # TARGET_LIMMA_GSEA_RESULTS,
         TARGET_PAIRED_RESULTS,
         TARGET_PAIRED_VOLCANO_PLOTS,
         TARGET_PAIRED_GSEA_RESULTS,
-        TARGET_VOLCANO_PLOTS,
-        TARGET_SURVIVAL_RESULTS,
-        TARGET_SURVIVAL_GSEA_RESULTS,
+        # TARGET_VOLCANO_PLOTS,
+        # TARGET_SURVIVAL_RESULTS,
+        # TARGET_SURVIVAL_GSEA_RESULTS,
         # get_target_spot_level_degrees,
     default_target:
         True

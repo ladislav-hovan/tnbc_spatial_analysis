@@ -15,6 +15,7 @@ QC_DATA = join('<results>', 'qc', '{patient_id}', '{slide}', 'data.tsv')
 COLLATED_QC_DATA = join('<results>', 'qc', 'collated_data.tsv')
 BEST_SLIDES = join('<results>', 'qc', 'best_slides.tsv')
 # Expression clustering
+# TODO: Adjust these paths to include new variables
 CLUSTERED_DIR =  join('<results>', 'agg_expression', 'clustered',
     'min_{min_counts}_counts', 'resolution_{resolution}')
 CLUSTERED_AGG_EXPRESSION = join(CLUSTERED_DIR, '{patient_id}', '{slide}',
@@ -33,11 +34,13 @@ ALL_ANNOTATIONS = join('<resources>', 'classifAll.RDS')
 ANNOTATED_CLASSIFICATION = join('<results>', 'classification', 'original',
     '{patient_id}', '{slide}', 'classification.feather')
 ANNOTATED_DIR = join('<results>', 'agg_expression', 'annotated',
-    'min_{min_counts}_counts')
+    'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}')
 ANNOTATED_AGG_EXPRESSION = join(ANNOTATED_DIR, '{patient_id}', '{slide}',
     'agg_expression.feather')
 ANNOTATED_AGG_EXPRESSION_ALT = join('<results>', 'agg_expression', 'annotated',
-    'min_{{min_counts}}_counts', '{patient_id}', '{slide}',
+    'min_{{min_counts}}_counts', 'min_{{min_spots}}_spots',
+    'prob_threshold_{{prob_threshold}}', '{patient_id}', '{slide}',
     'agg_expression.feather')
 COLLATED_ANNOTATED_AGG_EXPRESSION = join(ANNOTATED_DIR,
     'collated_agg_expression.feather')
@@ -65,8 +68,8 @@ REGION_INDEGREES = join(REGION_DIR, 'indegrees.feather')
 REGION_OUTDEGREES = join(REGION_DIR, 'outdegrees.feather')
 # Annotated region-specific
 ANNOTATED_REGION_DIR = join('<results>', 'networks', 'region_specific',
-    'annotated', 'min_{min_counts}_counts',
-    'ratio_threshold_{ratio_threshold}')
+    'annotated', 'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}', 'ratio_threshold_{ratio_threshold}')
 ANNOTATED_REGION_INDEGREES = join(ANNOTATED_REGION_DIR, 'indegrees.feather')
 ANNOTATED_REGION_OUTDEGREES = join(ANNOTATED_REGION_DIR, 'outdegrees.feather')
 # Copying expression
@@ -77,17 +80,22 @@ ANY_REGION_EXPRESSION = join('<results>', 'networks', 'region_specific',
 
 ### Group comparison ###
 LIONESS_OUTPUT = join('<results>', 'networks', 'region_specific', 'annotated',
-    'min_{min_counts}_counts', 'ratio_threshold_{ratio_threshold}',
+    'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}', 'ratio_threshold_{ratio_threshold}',
     '{modality}.feather')
 CONVERTED_LIONESS_OUTPUT = join('<results>', 'networks', 'region_specific',
-    'annotated', 'min_{min_counts}_counts',
-    'ratio_threshold_{ratio_threshold}', '{modality}.tsv')
+    'annotated', 'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}', 'ratio_threshold_{ratio_threshold}',
+    '{modality}.tsv')
 MAPFILE = join('<results>', 'comparisons', 'min_{min_counts}_counts',
+    'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
     'ratio_threshold_{ratio_threshold}', '{column}', 'groups.csv')
 RESTRICTED_MAPFILE = join('<results>', 'comparisons',
-    'min_{min_counts}_counts', 'ratio_threshold_{ratio_threshold}',
+    'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}', 'ratio_threshold_{ratio_threshold}',
     '{select_column}={select_value}__{column}', 'groups.csv')
 COMPARE_DIR = join('<results>', 'comparisons', 'min_{min_counts}_counts',
+    'min_{min_spots}_spots', 'prob_threshold_{prob_threshold}',
     'ratio_threshold_{ratio_threshold}', '{column}', '{groupA}_{groupB}',
     '{modality}', '{test}', '{metric}')
 COMPARE_CONFIG = join(COMPARE_DIR, 'config.yaml')
@@ -106,10 +114,12 @@ VOLCANO_PLOT = join(VOLCANO_DIR, 'volcano_plot.png')
 
 ### Paired group comparison ###
 PAIRED_DIR = join('<results>', 'paired_comparisons',
-    'min_{min_counts}_counts', 'ratio_threshold_{ratio_threshold}',
+    'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}', 'ratio_threshold_{ratio_threshold}',
     '{pairing}', '{column}', '{groupA}_{groupB}')
 RESTRICTED_PAIRED_DIR = join('<results>', 'comparisons',
-    'min_{min_counts}_counts', 'ratio_threshold_{ratio_threshold}',
+    'min_{min_counts}_counts', 'min_{min_spots}_spots',
+    'prob_threshold_{prob_threshold}', 'ratio_threshold_{ratio_threshold}',
     '{pairing}', '{select_column}={select_value}__{column}',
     '{groupA}_{groupB}')
 PAIRED_MAPFILE = join(PAIRED_DIR, 'groups.csv')

@@ -165,11 +165,15 @@ rule annotate_and_aggregate_expression:
         aggregated_expression = ANNOTATED_AGG_EXPRESSION,
     params:
         min_counts_per_spot = lambda wildcards: wildcards['min_counts'],
+        min_spots_per_region = lambda wildcards: wildcards['min_spots'],
+        prob_threshold = lambda wildcards: wildcards['prob_threshold'],
     shell:
         """
         {input.script} \
         -i {input.zarr} \
         -mc {params.min_counts_per_spot} \
+        -ms {params.min_spots_per_region} \
+        -pt {params.prob_threshold} \
         -cp {input.classification} \
         -ep {output.aggregated_expression}
         """

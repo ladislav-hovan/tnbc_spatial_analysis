@@ -165,9 +165,7 @@ LIMMA_RANKS = join(LIMMA_DIR, '{modality}', 'comparison.rnk')
 
 ### Limma volcano plots ###
 LIMMA_VOLCANO_RESULTS = join(LIMMA_DIR, '{modality}', 'results_volcano.tsv')
-LIMMA_VOLCANO_DIR = join('<results>', 'limma', 'min_{min_counts}_counts',
-    'ratio_threshold_{ratio_threshold}', '{pairing}', '{column}',
-    '{groupA}_{groupB}', '{modality}', 'volcano', '{pval}')
+LIMMA_VOLCANO_DIR = join(LIMMA_DIR, '{modality}', 'volcano', '{pval}')
 LIMMA_VOLCANO_CONFIG = join(LIMMA_VOLCANO_DIR, 'config.yaml')
 T_LIMMA_VOLCANO_PLOT = join(LIMMA_VOLCANO_DIR,
     'volcano_plot_adjp_{pval}_top_15.png')
@@ -185,3 +183,23 @@ LIMMA_GSEA_ENRICHMENT = join(LIMMA_GSEA_DIR, 'enrichment_plot.png')
 T_LIMMA_GSEA_DOTPLOT = join(LIMMA_GSEA_DIR,
     'comparison_GSEA_{geneset_name}_basic_enrichment_dotplot.png')
 LIMMA_GSEA_DOTPLOT = join(LIMMA_GSEA_DIR, 'dotplot.png')
+
+### Survival analysis ###
+CLINICAL_DATA = join('<resources>', 'clinical.feather')
+SURVIVAL_DIR = join('<results>', 'survival', 'min_{min_counts}_counts',
+    'ratio_threshold_{ratio_threshold}', '{modality}', '{classification}')
+SURVIVAL_RESULTS = join(SURVIVAL_DIR, 'survival_results.tsv')
+
+### Survival GSEA ###
+SURVIVAL_RANKS = join(SURVIVAL_DIR, 'survival.rnk')
+SURVIVAL_GSEA_DIR = join(SURVIVAL_DIR, 'gsea', '{geneset_name}')
+SURVIVAL_GSEA_CONFIG = join(SURVIVAL_GSEA_DIR, 'config.yaml')
+T_SURVIVAL_GSEA_RESULTS = join(SURVIVAL_GSEA_DIR,
+    'survival_prerank_GSEA_{geneset_name}_results.txt')
+SURVIVAL_GSEA_RESULTS = join(SURVIVAL_GSEA_DIR, 'GSEA_results.txt')
+T_SURVIVAL_GSEA_ENRICHMENT = join(SURVIVAL_GSEA_DIR,
+    'survival_GSEA_{geneset_name}_basic_enrichment_plot.png')
+SURVIVAL_GSEA_ENRICHMENT = join(SURVIVAL_GSEA_DIR, 'enrichment_plot.png')
+T_SURVIVAL_GSEA_DOTPLOT = join(SURVIVAL_GSEA_DIR,
+    'survival_GSEA_{geneset_name}_basic_enrichment_dotplot.png')
+SURVIVAL_GSEA_DOTPLOT = join(SURVIVAL_GSEA_DIR, 'dotplot.png')
